@@ -4,9 +4,13 @@ import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider } from './context/MarketplaceContext';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
 function ComingSoon({ title }) {
   return (
@@ -28,14 +32,42 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/products/:id" element={<ProductDetailsPage />} />
-              <Route path="/login" element={<ComingSoon title="Log In" />} />
-              <Route path="/signup" element={<ComingSoon title="Sign Up" />} />
-              <Route path="/forgot-password" element={<ComingSoon title="Forgot Password" />} />
-              <Route path="/sell" element={<ComingSoon title="Sell Item" />} />
-              <Route path="/edit/:id" element={<ComingSoon title="Edit Listing" />} />
-              <Route path="/dashboard" element={<ComingSoon title="Dashboard" />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignupPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route
+                path="/sell"
+                element={
+                  <ProtectedRoute>
+                    <ComingSoon title="Sell Item" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/edit/:id"
+                element={
+                  <ProtectedRoute>
+                    <ComingSoon title="Edit Listing" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <ComingSoon title="Dashboard" />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/wishlist" element={<ComingSoon title="Wishlist" />} />
-              <Route path="/profile" element={<ComingSoon title="Profile" />} />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <ComingSoon title="Profile" />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/about" element={<ComingSoon title="About ReSell" />} />
               <Route path="/contact" element={<ComingSoon title="Contact" />} />
               <Route path="/privacy" element={<ComingSoon title="Privacy Policy" />} />
