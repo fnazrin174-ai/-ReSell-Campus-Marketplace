@@ -1,15 +1,48 @@
+import { Route, Routes } from 'react-router-dom';
+import { ToastProvider } from './context/ToastContext';
+import { AuthProvider } from './context/AuthContext';
+import { MarketplaceProvider } from './context/MarketplaceContext';
+import Layout from './components/layout/Layout';
+import ScrollToTop from './components/layout/ScrollToTop';
+import HomePage from './pages/HomePage';
+
+function ComingSoon({ title }) {
+  return (
+    <div className="container-app py-20 text-center">
+      <h1 className="font-display text-3xl font-bold text-ink">{title}</h1>
+      <p className="mt-2 text-ink-secondary">Coming in the next frontend development part.</p>
+    </div>
+  );
+}
+
 export default function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-canvas px-4">
-      <div className="text-center max-w-md">
-        <span className="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-semibold mb-4">
-          Stage 1 · Part 1 Initialized
-        </span>
-        <h1 className="text-3xl font-bold text-ink">ReSell — Campus Marketplace</h1>
-        <p className="mt-2 text-ink-secondary">
-          React, Vite, Tailwind CSS, React Router, and Lucide React are configured and ready.
-        </p>
-      </div>
-    </main>
+    <ToastProvider>
+      <AuthProvider>
+        <MarketplaceProvider>
+          <ScrollToTop />
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/explore" element={<ComingSoon title="Explore Marketplace" />} />
+              <Route path="/products/:id" element={<ComingSoon title="Product Details" />} />
+              <Route path="/login" element={<ComingSoon title="Log In" />} />
+              <Route path="/signup" element={<ComingSoon title="Sign Up" />} />
+              <Route path="/forgot-password" element={<ComingSoon title="Forgot Password" />} />
+              <Route path="/sell" element={<ComingSoon title="Sell Item" />} />
+              <Route path="/edit/:id" element={<ComingSoon title="Edit Listing" />} />
+              <Route path="/dashboard" element={<ComingSoon title="Dashboard" />} />
+              <Route path="/wishlist" element={<ComingSoon title="Wishlist" />} />
+              <Route path="/profile" element={<ComingSoon title="Profile" />} />
+              <Route path="/about" element={<ComingSoon title="About ReSell" />} />
+              <Route path="/contact" element={<ComingSoon title="Contact" />} />
+              <Route path="/privacy" element={<ComingSoon title="Privacy Policy" />} />
+              <Route path="/terms" element={<ComingSoon title="Terms & Conditions" />} />
+              <Route path="*" element={<ComingSoon title="404 — Page Not Found" />} />
+            </Route>
+          </Routes>
+        </MarketplaceProvider>
+      </AuthProvider>
+    </ToastProvider>
   );
 }
