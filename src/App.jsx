@@ -11,6 +11,8 @@ import ProductDetailsPage from './pages/ProductDetailsPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import SellPage from './pages/SellPage';
+import EditListingPage from './pages/EditListingPage';
 
 function ComingSoon({ title }) {
   return (
@@ -39,7 +41,7 @@ export default function App() {
                 path="/sell"
                 element={
                   <ProtectedRoute>
-                    <ComingSoon title="Sell Item" />
+                    <SellPage />
                   </ProtectedRoute>
                 }
               />
@@ -47,7 +49,7 @@ export default function App() {
                 path="/edit/:id"
                 element={
                   <ProtectedRoute>
-                    <ComingSoon title="Edit Listing" />
+                    <EditListingPage />
                   </ProtectedRoute>
                 }
               />
