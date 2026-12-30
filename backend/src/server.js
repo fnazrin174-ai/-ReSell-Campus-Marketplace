@@ -1,7 +1,8 @@
 import { env, isSupabaseConfigured } from './config/env.js';
 import { createApp } from './app.js';
+import apiRoutes from './routes/index.js';
 
-const app = createApp();
+const app = createApp({ routes: apiRoutes });
 
 app.listen(env.port, () => {
   console.log(`ReSell API server listening on http://localhost:${env.port}`);
