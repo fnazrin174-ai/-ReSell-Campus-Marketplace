@@ -13,6 +13,9 @@ import SignupPage from './pages/SignupPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import SellPage from './pages/SellPage';
 import EditListingPage from './pages/EditListingPage';
+import DashboardPage from './pages/DashboardPage';
+import WishlistPage from './pages/WishlistPage';
+import ProfilePage from './pages/ProfilePage';
 
 function ComingSoon({ title }) {
   return (
@@ -57,16 +60,16 @@ export default function App() {
                 path="/dashboard"
                 element={
                   <ProtectedRoute>
-                    <ComingSoon title="Dashboard" />
+                    <DashboardPage />
                   </ProtectedRoute>
                 }
               />
-              <Route path="/wishlist" element={<ComingSoon title="Wishlist" />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
               <Route
                 path="/profile"
                 element={
                   <ProtectedRoute>
-                    <ComingSoon title="Profile" />
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
