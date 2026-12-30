@@ -5,6 +5,8 @@ import { MarketplaceProvider } from './context/MarketplaceContext';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
 import HomePage from './pages/HomePage';
+import ExplorePage from './pages/ExplorePage';
+import ProductDetailsPage from './pages/ProductDetailsPage';
 
 function ComingSoon({ title }) {
   return (
@@ -24,8 +26,8 @@ export default function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
-              <Route path="/explore" element={<ComingSoon title="Explore Marketplace" />} />
-              <Route path="/products/:id" element={<ComingSoon title="Product Details" />} />
+              <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/products/:id" element={<ProductDetailsPage />} />
               <Route path="/login" element={<ComingSoon title="Log In" />} />
               <Route path="/signup" element={<ComingSoon title="Sign Up" />} />
               <Route path="/forgot-password" element={<ComingSoon title="Forgot Password" />} />
