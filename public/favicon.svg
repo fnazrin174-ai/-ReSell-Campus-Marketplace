@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#14532D" />
+  <path
+    d="M21 24h22l2 22a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4l2-22Z"
+    stroke="#FAF9F6"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M25 24v-4a7 7 0 0 1 14 0v4"
+    stroke="#86EFAC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M26 36l4 4 8-9"
+    stroke="#86EFAC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
