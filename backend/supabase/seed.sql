@@ -1,0 +1,23 @@
+-- ReSell — Campus Marketplace
+-- Optional Seed Reference
+--
+-- First create a user in Supabase Auth (or sign up via POST /api/auth/signup),
+-- then replace the UUID below with that user's auth.users.id to seed sample listings.
+
+-- Example:
+-- insert into public.products (
+--   seller_id, title, description, price, original_price, category, condition, status, location, images, negotiable, featured
+-- ) values (
+--   '00000000-0000-0000-0000-000000000000',
+--   'Stewart Calculus: Early Transcendentals (9th Edition)',
+--   'Clean hardcover copy used for MATH 151 & 152. Light pencil notes in chapters 3-4.',
+--   58.00,
+--   189.00,
+--   'textbooks',
+--   'good',
+--   'available',
+--   'Main Library Steps',
+--   array['https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80'],
+--   true,
+--   true
+-- );
