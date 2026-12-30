@@ -5,6 +5,7 @@ import { MarketplaceProvider } from './context/MarketplaceContext';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
@@ -16,15 +17,11 @@ import EditListingPage from './pages/EditListingPage';
 import DashboardPage from './pages/DashboardPage';
 import WishlistPage from './pages/WishlistPage';
 import ProfilePage from './pages/ProfilePage';
-
-function ComingSoon({ title }) {
-  return (
-    <div className="container-app py-20 text-center">
-      <h1 className="font-display text-3xl font-bold text-ink">{title}</h1>
-      <p className="mt-2 text-ink-secondary">Coming in the next frontend development part.</p>
-    </div>
-  );
-}
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPage from './pages/PrivacyPage';
+import TermsPage from './pages/TermsPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
@@ -73,11 +70,11 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/about" element={<ComingSoon title="About ReSell" />} />
-              <Route path="/contact" element={<ComingSoon title="Contact" />} />
-              <Route path="/privacy" element={<ComingSoon title="Privacy Policy" />} />
-              <Route path="/terms" element={<ComingSoon title="Terms & Conditions" />} />
-              <Route path="*" element={<ComingSoon title="404 — Page Not Found" />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </MarketplaceProvider>
